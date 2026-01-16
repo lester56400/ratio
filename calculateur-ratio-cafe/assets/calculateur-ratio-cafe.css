@@ -1,35 +1,41 @@
 /**
  * Calculateur de ratio eau/café
- * Styles CSS pour le calculateur
+ * Styles CSS pour le calculateur - Version 1.1.5 (Textes Footer Agrandis)
  */
 
-/* Container principal */
 .calculateur-ratio-cafe {
-    --primary-color: #b45309;
-    --primary-light: #fef3c7;
-    --primary-light-50: #FEEBCB; /* Nouvelle couleur de fond */
-    --primary-dark: #78350f;
-    --accent-color: #fcd34d;
-    --text-color: #713f12;
-    --bg-color: #fffbeb;
-    --shadow-color: rgba(120, 53, 15, 0.1);
+    /* Palette de couleurs */
+    --calc-primary: #8B4513;      /* Brun Saddle */
+    --calc-primary-dark: #5D2906; /* Brun foncé */
+    --calc-accent: #D2691E;       /* Chocolat */
     
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    color: var(--text-color);
+    /* Fond du conteneur global : #8a5d3b à 10% */
+    --calc-bg: rgba(138, 93, 59, 0.1); 
+    
+    /* Fond des valeurs (inputs/select) : #8a5d3b à 5% */
+    --calc-input-bg: rgba(138, 93, 59, 0.05);
+    
+    --calc-border: rgba(138, 93, 59, 0.25);
+    --calc-text: #3E2723;
+    
+    --transition-speed: 0.2s;
+    
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--calc-text);
     margin: 2rem auto;
     max-width: 900px;
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
 }
 
+/* Container Principal */
 .calculateur-container {
-    background-color: var(--primary-light-50);
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 6px var(--shadow-color), 0 1px 3px var(--shadow-color);
-    padding: 1.5rem;
-}
-
-/* Content Layout */
-.calculateur-content {
-    margin-bottom: 1.5rem;
+    background-color: var(--calc-bg);
+    border: 1px solid var(--calc-border);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(138, 93, 59, 0.05);
+    padding: 2.5rem 2rem; 
+    transition: all 0.3s ease;
 }
 
 /* En-tête */
@@ -37,184 +43,277 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 1.5rem;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px dashed var(--calc-border);
 }
 
 .calculateur-logo {
-    width: 33.33%;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    padding-right: 1rem;
-}
-
-.calculateur-logo img {
-    max-width: 100%;
+    flex: 0 0 auto;
+    width: 130px; 
     height: auto;
 }
 
-.calculateur-title {
-    width: 66.67%;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--primary-dark);
-    margin: 0;
-    text-align: center;
-}
-
-/* Ratio container avec icône */
-.ratio-container {
-    display: flex;
-    align-items: center;
-    margin-bottom: 1.5rem;
-    gap: 0.5rem;
-}
-
-.ratio-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.ratio-explanation {
-    font-size: 0.875rem;
-    line-height: 1.4;
-    color: var(--text-color);
-    margin: 0;
-    font-style: italic;
-}
-
-/* Responsive pour mobile */
-@media (max-width: 767px) {
-    .calculateur-logo {
-        width: 50%;
-    }
-    
-    .calculateur-title {
-        width: 50%;
-        font-size: 1.2rem; /* Taille réduite pour mobile */
-    }
-    
-    .calculateur-content {
-        flex-direction: column;
-    }
-    
-    .calculateur-main, .calculateur-side {
-        flex: auto;
-        width: 100%;
-    }
-}
-
-/* Sélecteur de méthode */
-.calculateur-methode {
-    margin-bottom: 1.5rem;
-}
-
-.methode-label {
-    display: block;
-    font-weight: 500;
-    margin-bottom: 0.5rem;
-    color: var(--primary-color);
-}
-
-.methode-select {
+.calculateur-logo img {
     width: 100%;
-    padding: 0.5rem;
-    border: 1px solid var(--accent-color);
-    border-radius: 0.25rem;
-    background-color: var(--primary-light);
-    font-size: 1rem;
-    color: var(--text-color);
-}
-
-/* Inputs */
-.calculateur-inputs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-}
-
-@media (max-width: 767px) {
-    .calculateur-inputs {
-        grid-template-columns: 1fr;
-    }
-}
-
-.input-group {
-    display: flex;
-    flex-direction: column;
-}
-
-.input-label {
+    height: auto;
+    object-fit: contain;
     display: block;
-    font-weight: 500;
+}
+
+.calculateur-title {
+    flex: 1; 
+    font-size: 2.4rem; 
+    font-weight: 800;
+    color: var(--calc-primary-dark);
+    margin: 0;
+    line-height: 1.1;
+    text-align: left;
+    min-width: 0; 
+}
+
+/* Labels Communs */
+.methode-label, .input-label {
+    display: block;
+    font-weight: 700;
     margin-bottom: 0.5rem;
-    color: var(--primary-color);
+    color: var(--calc-primary);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
-.input-icon {
-    margin-right: 0.25rem;
-}
-
+/* Inputs & Selects */
+.methode-select,
 .input-field {
     width: 100%;
-    padding: 0.5rem;
-    border: 1px solid var(--accent-color);
-    border-radius: 0.25rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--calc-border);
+    border-radius: 8px;
+    background-color: var(--calc-input-bg);
+    color: var(--calc-text);
     font-size: 1rem;
-    color: var(--text-color);
+    font-weight: 600;
+    transition: all var(--transition-speed) ease;
+    min-height: 44px;
 }
 
+/* Select spécifique */
+.methode-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%238B4513%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 0.7rem auto;
+}
+
+/* Focus State */
+.methode-select:focus, 
 .input-field:focus {
     outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.2);
+    border-color: var(--calc-accent);
+    background-color: #FFF;
+    box-shadow: 0 0 0 3px rgba(210, 105, 30, 0.15); 
 }
 
-/* Conseils */
-.calculateur-tips {
-    margin-bottom: 0.5rem;
-    text-align: right;
+/* Elements communs (Tips & Footer) */
+.input-icon {
+    font-size: 1.2em;
+    vertical-align: middle;
+    margin-right: 4px;
 }
 
 .tips-content {
-    background-color: var(--primary-light);
-    border-radius: 0.25rem;
-    padding: 1rem;
+    background-color: #FFF;
+    border-left: 5px solid var(--calc-accent);
+    border-radius: 8px;
+    padding: 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    box-shadow: 0 4px 6px rgba(138, 93, 59, 0.06);
+    min-height: 5rem;
+}
+
+.tips-icon {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    flex-shrink: 0;
 }
 
 .tips-text {
-    font-size: 0.875rem;
-    color: var(--primary-color);
-    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--calc-text);
     margin: 0;
+    font-style: italic;
+    line-height: 1.5;
 }
 
-/* Pied de page */
-.calculateur-footer {
-    margin-top: 1rem;
+/* Footer / Info Ratio */
+.ratio-container {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: center;
+    gap: 1rem;
+    background-color: #FFF;
+    border: 1px solid var(--calc-border);
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    margin-top: 2rem;
     text-align: center;
 }
 
-.footer-text {
-    font-size: 0.875rem;
+.ratio-explanation {
+    font-size: 0.9rem;
     margin: 0;
-    font-style: italic;
-    color: var(--primary-color);
+    color: var(--calc-primary);
 }
 
-.footer-icon {
-    display: flex;
-    justify-content: center;
-    margin: 0.25rem 0;
+.calculateur-footer {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    color: #8a5d3b;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    opacity: 0.9;
 }
 
-.footer-icon img {
-    width: 24px;
-    height: 24px;
+
+/* =========================================
+   DESIGN DESKTOP (Grille et proportions)
+   ========================================= */
+@media (min-width: 769px) {
+    .calculateur-main {
+        display: grid;
+        grid-template-columns: 2fr 3fr; 
+        gap: 2.5rem;
+        align-items: start;
+    }
+
+    .calculateur-methode {
+        margin-bottom: 0;
+    }
+
+    .calculateur-inputs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-bottom: 0;
+    }
+    
+    .calculateur-tips {
+        grid-column: 1 / -1;
+        margin-top: 2rem;
+    }
+    
+    /* MODIFICATION : Polices plus grandes uniquement sur Desktop */
+    
+    /* Conseils */
+    .tips-text {
+        font-size: 1.15rem;
+        line-height: 1.6;
+    }
+
+    /* Le saviez-vous (Ratio) */
+    .ratio-explanation {
+        font-size: 1.1rem; /* + grand et lisible */
+    }
+
+    /* Pied de page (Chaque gramme...) */
+    .calculateur-footer {
+        font-size: 0.95rem; /* + grand */
+    }
+}
+
+
+/* =========================================
+   DESIGN MOBILE (Tactile et Empilé)
+   ========================================= */
+@media (max-width: 768px) {
+    .calculateur-ratio-cafe {
+        margin: 1rem auto;
+    }
+
+    .calculateur-container {
+        padding: 1.5rem 1.25rem;
+        border-radius: 12px;
+    }
+
+    /* Header Modifié : Répartition 50% / 50% */
+    .calculateur-header {
+        flex-direction: row;
+        gap: 0;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--calc-border);
+    }
+
+    .calculateur-logo {
+        flex: 0 0 50%;
+        width: 50%;
+        height: auto;
+        display: flex;
+        justify-content: center; 
+        align-items: center;
+        padding-right: 10px; 
+    }
+
+    .calculateur-logo img {
+        max-width: 100%; 
+        width: auto;
+        height: auto;
+        max-height: 120px;
+    }
+
+    .calculateur-title {
+        flex: 0 0 50%;
+        width: 50%;
+        font-size: 1.3rem;
+        line-height: 1.1;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding-left: 10px;
+    }
+
+    /* Layout vertical */
+    .calculateur-main {
+        display: block;
+    }
+
+    .calculateur-methode {
+        margin-bottom: 1.5rem;
+    }
+
+    .calculateur-inputs {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    /* UX MOBILE */
+    .methode-select,
+    .input-field {
+        min-height: 52px;
+        font-size: 16px;
+        padding: 0.8rem 1rem;
+        border-width: 2px;
+    }
+    
+    .methode-label, .input-label {
+        font-size: 0.9rem;
+    }
+    
+    .ratio-container {
+        flex-direction: column;
+        gap: 0.5rem;
+        background-color: rgba(255, 255, 255, 0.6);
+        border: none;
+    }
 }
